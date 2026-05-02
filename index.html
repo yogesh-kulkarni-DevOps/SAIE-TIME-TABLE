@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICSE Class X · Daily Timetable 2026–27</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161a;
+    --card: #1a1d23;
+    --border: #2a2d35;
+    --border-light: #22252d;
+    --text: #e8e4dc;
+    --muted: #7a8090;
+    --accent: #d4914a;
+    --accent2: #5a80be;
+
+    --col-math:  #101828;
+    --col-math-b: #5a80be;
+    --col-math-t: #a0c0f0;
+
+    --col-phy:   #140f28;
+    --col-phy-b: #8878d0;
+    --col-phy-t: #c0b0f8;
+
+    --col-chem:  #1e0e06;
+    --col-chem-b: #d4703a;
+    --col-chem-t: #f0a878;
+
+    --col-bio:   #081408;
+    --col-bio-b: #3aaa5a;
+    --col-bio-t: #78d898;
+
+    --col-eng:   #1a1200;
+    --col-eng-b: #c89030;
+    --col-eng-t: #f0c060;
+
+    --col-hum:   #1a0810;
+    --col-hum-b: #cc5080;
+    --col-hum-t: #f090b8;
+
+    --col-geo:   #001810;
+    --col-geo-b: #28aa88;
+    --col-geo-t: #60d8b8;
+
+    --col-comp:  #001818;
+    --col-comp-b: #22b8a8;
+    --col-comp-t: #60e0d0;
+
+    --col-mar:   #100820;
+    --col-mar-b: #9878d8;
+    --col-mar-t: #c8a8f8;
+
+    --col-ready: #18140a;
+    --col-ready-b: #b09060;
+    --col-ready-t: #d8b888;
+
+    --col-tuition: #0a0e18;
+    --col-rest:  #181b20;
+    --col-rest-b: #606880;
+    --col-rest-t: #a0a8b8;
+
+    --col-rev:   #14120e;
+    --col-rev-b: #908070;
+    --col-rev-t: #c8b8a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── PAGE HEADER ─────────────────────────────── */
+  .page-header {
+    background: #080a0d;
+    color: var(--text);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 60px solid rgba(212,145,74,0.06);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -100px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(212,145,74,0.04);
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(212,145,74,0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .page-header h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .page-header p {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 460px;
+  }
+
+  /* ── LEGEND ──────────────────────────────────── */
+  .legend-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+  }
+  .legend-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .leg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── MAIN LAYOUT ─────────────────────────────── */
+  .main { padding: 32px 40px 60px; max-width: 1100px; margin: 0 auto; }
+
+  /* ── DAY TABS ────────────────────────────────── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { border-color: var(--accent2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #0d0f12;
+    border-color: var(--accent);
+  }
+  .tab-btn.sunday {
+    background: var(--col-rest);
+    color: var(--col-rest-t);
+    border-color: var(--border);
+    font-style: italic;
+  }
+  .tab-btn.sunday.active {
+    background: var(--col-rest-b);
+    color: #fff;
+    border-color: var(--col-rest-b);
+  }
+
+  /* ── DAY PANEL ───────────────────────────────── */
+  .day-panel { display: none; }
+  .day-panel.active { display: block; animation: slideIn 0.25s ease; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .day-meta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: var(--card);
+    white-space: nowrap;
+  }
+  .chip.focus { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+  .chip.holiday { background: var(--col-rest-b); color: #fff; border-color: var(--col-rest-b); }
+  .chip.sat-type { background: var(--accent2); color: #fff; border-color: var(--accent2); }
+
+  /* ── TIME BLOCKS ─────────────────────────────── */
+  .timeline { display: flex; flex-direction: column; gap: 8px; }
+
+  .block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .block-time {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2px 0;
+  }
+  .time-range {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .time-dur {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .block-card {
+    border-radius: 12px;
+    padding: 12px 16px;
+    border-left: 4px solid;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.18s;
+  }
+  .block-card:hover { transform: translateX(3px); }
+
+  .block-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .block-body { flex: 1; }
+  .block-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .block-detail {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .block-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+
+  /* Subject color classes */
+  .c-ready  { background: var(--col-ready);  border-color: var(--col-ready-b);  }
+  .c-ready  .block-title  { color: var(--col-ready-t); }
+  .c-ready  .block-detail { color: var(--col-ready-b); }
+
+  .c-math   { background: var(--col-math);   border-color: var(--col-math-b);   }
+  .c-math   .block-title  { color: var(--col-math-t); }
+  .c-math   .block-detail { color: var(--col-math-b); }
+
+  .c-phy    { background: var(--col-phy);    border-color: var(--col-phy-b);    }
+  .c-phy    .block-title  { color: var(--col-phy-t); }
+  .c-phy    .block-detail { color: var(--col-phy-b); }
+
+  .c-chem   { background: var(--col-chem);   border-color: var(--col-chem-b);   }
+  .c-chem   .block-title  { color: var(--col-chem-t); }
+  .c-chem   .block-detail { color: var(--col-chem-b); }
+
+  .c-bio    { background: var(--col-bio);    border-color: var(--col-bio-b);    }
+  .c-bio    .block-title  { color: var(--col-bio-t); }
+  .c-bio    .block-detail { color: var(--col-bio-b); }
+
+  .c-eng    { background: var(--col-eng);    border-color: var(--col-eng-b);    }
+  .c-eng    .block-title  { color: var(--col-eng-t); }
+  .c-eng    .block-detail { color: var(--col-eng-b); }
+
+  .c-hum    { background: var(--col-hum);    border-color: var(--col-hum-b);    }
+  .c-hum    .block-title  { color: var(--col-hum-t); }
+  .c-hum    .block-detail { color: var(--col-hum-b); }
+
+  .c-geo    { background: var(--col-geo);    border-color: var(--col-geo-b);    }
+  .c-geo    .block-title  { color: var(--col-geo-t); }
+  .c-geo    .block-detail { color: var(--col-geo-b); }
+
+  .c-comp   { background: var(--col-comp);   border-color: var(--col-comp-b);   }
+  .c-comp   .block-title  { color: var(--col-comp-t); }
+  .c-comp   .block-detail { color: var(--col-comp-b); }
+
+  .c-mar    { background: var(--col-mar);    border-color: var(--col-mar-b);    }
+  .c-mar    .block-title  { color: var(--col-mar-t); }
+  .c-mar    .block-detail { color: var(--col-mar-b); }
+
+  .c-rev    { background: var(--col-rev);    border-color: var(--col-rev-b);    }
+  .c-rev    .block-title  { color: var(--col-rev-t); }
+  .c-rev    .block-detail { color: var(--col-rev-b); }
+
+  .c-school {
+    background: #0a1020;
+    border-color: var(--accent);
+  }
+  .c-school .block-title  { color: #e8e4dc; }
+  .c-school .block-detail { color: rgba(232,228,220,0.5); }
+  .c-school .block-icon   { background: rgba(255,255,255,0.08); }
+
+  .c-tuition {
+    background: #0f1c35;
+    border-color: #4a7ac8;
+  }
+  .c-tuition .block-title  { color: #c8d8f5; }
+  .c-tuition .block-detail { color: #7090c0; }
+  .c-tuition .block-icon   { background: rgba(255,255,255,0.08); }
+
+  .c-break {
+    background: var(--col-rest);
+    border-color: var(--col-rest-b);
+  }
+  .c-break .block-title  { color: var(--col-rest-t); }
+  .c-break .block-detail { color: var(--col-rest-b); }
+
+  .c-sleep {
+    background: #0a0c18;
+    border-color: #4858a0;
+  }
+  .c-sleep .block-title  { color: #a0b0e0; }
+  .c-sleep .block-detail { color: #6070b0; }
+
+  /* Section separators */
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 16px 0 6px 152px;
+  }
+
+  /* ── SUMMARY STRIP ───────────────────────────── */
+  .summary {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-l { font-size: 11px; color: var(--muted); }
+
+  /* ── SUNDAY ──────────────────────────────────── */
+  .sunday-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .sunday-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 16px 0 8px;
+  }
+  .sunday-card p { color: var(--muted); font-size: 14px; max-width: 420px; margin: 0 auto 20px; line-height: 1.7; }
+  .sun-tips { display: flex; flex-direction: column; gap: 8px; max-width: 400px; margin: 0 auto; text-align: left; }
+  .sun-tip { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+  .sun-tip-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* ── TIPS BOX ────────────────────────────────── */
+  .tips-box {
+    margin-top: 32px;
+    background: #0a0c10;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+  .tips-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 14px;
+    color: var(--accent);
+  }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .tip { display: flex; gap: 10px; font-size: 12.5px; color: #9aa0b0; line-height: 1.6; }
+  .tip-i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  footer {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 32px 0 24px;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .page-header { padding: 32px 20px 28px; }
+    .legend-bar { padding: 12px 20px; }
+    .main { padding: 20px 16px 48px; }
+    .block { grid-template-columns: 110px 1fr; gap: 8px; }
+    .sec-label { padding-left: 118px; }
+    .block-card { padding: 10px 12px; gap: 10px; }
+    .block-icon { width: 32px; height: 32px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="badge">ICSE · Class X · Board Exams March 2027</div>
+  <h1>Daily <em>Timetable</em></h1>
+  <p>Complete weekly schedule — school days, online tuition, and self study mapped for every day.</p>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-title">Subjects</span>
+  <div class="leg"><span class="leg-dot" style="background:#3d5a8a"></span>Mathematics</div>
+  <div class="leg"><span class="leg-dot" style="background:#6c5db7"></span>Physics</div>
+  <div class="leg"><span class="leg-dot" style="background:#c45d30"></span>Chemistry</div>
+  <div class="leg"><span class="leg-dot" style="background:#2e8a4a"></span>Biology</div>
+  <div class="leg"><span class="leg-dot" style="background:#c08020"></span>English</div>
+  <div class="leg"><span class="leg-dot" style="background:#b54072"></span>Hist &amp; Civics</div>
+  <div class="leg"><span class="leg-dot" style="background:#1a8c6e"></span>Geography</div>
+  <div class="leg"><span class="leg-dot" style="background:#1a9a88"></span>Computer</div>
+  <div class="leg"><span class="leg-dot" style="background:#7c60c0"></span>Marathi</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showDay('mon')">Monday</button>
+    <button class="tab-btn" onclick="showDay('tue')">Tuesday</button>
+    <button class="tab-btn" onclick="showDay('wed')">Wednesday</button>
+    <button class="tab-btn" onclick="showDay('thu')">Thursday</button>
+    <button class="tab-btn" onclick="showDay('fri')">Friday</button>
+    <button class="tab-btn" onclick="showDay('sat2')">Saturday (2nd/4th)</button>
+    <button class="tab-btn" onclick="showDay('sat13')">Saturday (1st/3rd)</button>
+    <button class="tab-btn sunday" onclick="showDay('sun')">Sunday</button>
+  </div>
+
+  <!-- ══════════════════════════════════════ MONDAY ══ -->
+  <div class="day-panel active" id="day-mon">
+    <div class="day-meta">
+      <h2>Monday</h2>
+      <div class="day-chips">
+        <span class="chip focus">Focus: Maths + Physics</span>
+        <span class="chip">Tuition 5 PM – 7 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform · pack bag</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-phy"><div class="block-icon">📖</div><div class="block-body"><div class="block-title">Physics — Morning Study</div><div class="block-detail">Light &amp; Optics theory · key formulae · ICSE notes</div></div><span class="block-tag" style="background:#e8e2fa;color:var(--col-phy-t)">PHYSICS</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:30 PM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School</div><div class="block-detail">Stay attentive · note doubts for tuition · Maths &amp; Science priority</div></div></div>
+      </div>
+
+      <div class="sec-label">☀️ Afternoon</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:30 PM<br>4:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch · Rest · Freshen up</div><div class="block-detail">Power nap max 20 min · short walk · recharge</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">4:30 PM<br>5:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">📝</div><div class="block-body"><div class="block-title">Homework &amp; School Work</div><div class="block-detail">Complete pending assignments · class notes</div></div></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 PM<br>7:00 PM</span><span class="time-dur">2 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Keep notebook ready · ask doubts actively · Maths &amp; Physics today</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Evening Self Study</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:00 PM<br>7:30 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner &amp; Short Break</div><div class="block-detail">No screens · short walk if possible</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:30 PM<br>9:30 PM</span><span class="time-dur">2 hrs</span></div>
+        <div class="block-card c-math"><div class="block-icon">✏️</div><div class="block-body"><div class="block-title">Mathematics — Focused Practice</div><div class="block-detail">Geometry / Co-ordinate Geometry · redo tuition examples · 45+45 Pomodoro</div></div><span class="block-tag" style="background:#dbe8fa;color:var(--col-math-t)">MATHS</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:30 PM<br>10:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Revision &amp; Tomorrow's Plan</div><div class="block-detail">Quick recap · write to-do for Tuesday</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 PM<br>5:00 AM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">7 hours — essential for memory consolidation</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-math-b)">3h</div><div class="stat-l">Mathematics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-phy-b)">1.5h</div><div class="stat-l">Physics</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">2h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">7h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ TUESDAY ══ -->
+  <div class="day-panel" id="day-tue">
+    <div class="day-meta">
+      <h2>Tuesday</h2>
+      <div class="day-chips">
+        <span class="chip focus">Focus: Chemistry + English</span>
+        <span class="chip">Tuition 5 PM – 8 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform · pack bag</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-chem"><div class="block-icon">⚗️</div><div class="block-body"><div class="block-title">Chemistry — Morning Study</div><div class="block-detail">Chemical reactions · equations · organic basics</div></div><span class="block-tag" style="background:#fde0d0;color:var(--col-chem-t)">CHEM</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:30 PM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School</div><div class="block-detail">Note Chemistry doubts · English comprehension in class</div></div></div>
+      </div>
+
+      <div class="sec-label">☀️ Afternoon</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:30 PM<br>4:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch · Rest · Freshen up</div><div class="block-detail">Relax fully before long tuition evening</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">4:30 PM<br>5:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-eng"><div class="block-icon">📝</div><div class="block-body"><div class="block-title">English Language</div><div class="block-detail">Comprehension / letter writing / grammar warm-up</div></div><span class="block-tag" style="background:#fdecc8;color:var(--col-eng-t)">ENG LANG</span></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 PM<br>8:00 PM</span><span class="time-dur">3 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Extended session · Chemistry &amp; English · note all corrections</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Evening Self Study</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 PM<br>8:20 PM</span><span class="time-dur">20 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner</div><div class="block-detail">Quick meal · rest eyes briefly</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:20 PM<br>9:40 PM</span><span class="time-dur">80 min</span></div>
+        <div class="block-card c-chem"><div class="block-icon">⚗️</div><div class="block-body"><div class="block-title">Chemistry — Self Study</div><div class="block-detail">Redo tuition examples · balance equations · periodic table</div></div><span class="block-tag" style="background:#fde0d0;color:var(--col-chem-t)">CHEM</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:40 PM<br>10:00 PM</span><span class="time-dur">20 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Revision &amp; Plan</div><div class="block-detail">Recap day · to-do for Wednesday</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 PM<br>5:00 AM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">7 hours — protect sleep even on long tuition days</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-chem-b)">2.5h</div><div class="stat-l">Chemistry</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-eng-b)">2h</div><div class="stat-l">English</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">3h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">7h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ WEDNESDAY ══ -->
+  <div class="day-panel" id="day-wed">
+    <div class="day-meta">
+      <h2>Wednesday</h2>
+      <div class="day-chips">
+        <span class="chip focus">Focus: Maths + Biology</span>
+        <span class="chip">Tuition 5 PM – 7 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform · pack bag</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-math"><div class="block-icon">✏️</div><div class="block-body"><div class="block-title">Mathematics — Morning Study</div><div class="block-detail">Mensuration / Trigonometry · practice 8–10 sums</div></div><span class="block-tag" style="background:#dbe8fa;color:var(--col-math-t)">MATHS</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:30 PM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School</div><div class="block-detail">Biology diagrams practice in free periods · Maths classwork</div></div></div>
+      </div>
+
+      <div class="sec-label">☀️ Afternoon</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:30 PM<br>4:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch · Rest</div><div class="block-detail">Rest fully · no screen time</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">4:30 PM<br>5:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">📝</div><div class="block-body"><div class="block-title">Homework &amp; School Assignments</div><div class="block-detail">Complete pending class work</div></div></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 PM<br>7:00 PM</span><span class="time-dur">2 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Maths &amp; Biology · note corrections</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Evening Self Study</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:00 PM<br>7:30 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner &amp; Break</div><div class="block-detail">Short walk after dinner · relax mind</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:30 PM<br>9:00 PM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-bio"><div class="block-icon">🔬</div><div class="block-body"><div class="block-title">Biology — Deep Study</div><div class="block-detail">Redraw labelled diagrams · nervous system / plant physiology</div></div><span class="block-tag" style="background:#d5f0dc;color:var(--col-bio-t)">BIO</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:00 PM<br>9:45 PM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-math"><div class="block-icon">✏️</div><div class="block-body"><div class="block-title">Mathematics — Quick Practice</div><div class="block-detail">5–6 revision sums on today's topic</div></div><span class="block-tag" style="background:#dbe8fa;color:var(--col-math-t)">MATHS</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:45 PM<br>10:00 PM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Revision &amp; Plan</div><div class="block-detail">Recap · set Thursday goals</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 PM<br>5:00 AM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">7 hours</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-math-b)">2.5h</div><div class="stat-l">Mathematics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-bio-b)">2.5h</div><div class="stat-l">Biology</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">2h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">7h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ THURSDAY ══ -->
+  <div class="day-panel" id="day-thu">
+    <div class="day-meta">
+      <h2>Thursday</h2>
+      <div class="day-chips">
+        <span class="chip focus">Focus: Physics + History &amp; Civics</span>
+        <span class="chip">Tuition 5 PM – 8 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform · pack bag</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-phy"><div class="block-icon">⚡</div><div class="block-body"><div class="block-title">Physics — Morning Study</div><div class="block-detail">Electricity / Magnetism · formulae &amp; numericals</div></div><span class="block-tag" style="background:#e8e2fa;color:var(--col-phy-t)">PHYSICS</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:30 PM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School</div><div class="block-detail">Physics numericals practice if time · History revision in free period</div></div></div>
+      </div>
+
+      <div class="sec-label">☀️ Afternoon</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:30 PM<br>4:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch · Rest</div><div class="block-detail">Rest before extended tuition session</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">4:30 PM<br>5:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-hum"><div class="block-icon">📝</div><div class="block-body"><div class="block-title">History &amp; Civics — Quick Revision</div><div class="block-detail">Write short notes · constitutional bodies</div></div><span class="block-tag" style="background:#fcd8e8;color:var(--col-hum-t)">HIST</span></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 PM<br>8:00 PM</span><span class="time-dur">3 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Physics &amp; History · long session — take 5-min break at 6:30</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Evening Self Study</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 PM<br>8:20 PM</span><span class="time-dur">20 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner</div><div class="block-detail">Light meal</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:20 PM<br>9:40 PM</span><span class="time-dur">80 min</span></div>
+        <div class="block-card c-phy"><div class="block-icon">⚡</div><div class="block-body"><div class="block-title">Physics — Numericals Practice</div><div class="block-detail">10–12 numericals · Ohm's law / force / pressure</div></div><span class="block-tag" style="background:#e8e2fa;color:var(--col-phy-t)">PHYSICS</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:40 PM<br>10:00 PM</span><span class="time-dur">20 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Revision &amp; Plan</div><div class="block-detail">Quick recap · set Friday goals</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 PM<br>5:00 AM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">7 hours</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-phy-b)">2.5h</div><div class="stat-l">Physics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-hum-b)">1.5h</div><div class="stat-l">Hist &amp; Civics</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">3h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">7h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ FRIDAY ══ -->
+  <div class="day-panel" id="day-fri">
+    <div class="day-meta">
+      <h2>Friday</h2>
+      <div class="day-chips">
+        <span class="chip focus">Focus: Chemistry + Geography + Computer</span>
+        <span class="chip">Tuition 5 PM – 7 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform · pack bag</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-chem"><div class="block-icon">⚗️</div><div class="block-body"><div class="block-title">Chemistry — Morning Study</div><div class="block-detail">Periodic table · electrolysis · acid-base reactions</div></div><span class="block-tag" style="background:#fde0d0;color:var(--col-chem-t)">CHEM</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:30 PM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School</div><div class="block-detail">Geography map practice in free period</div></div></div>
+      </div>
+
+      <div class="sec-label">☀️ Afternoon</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:30 PM<br>4:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch · Rest</div><div class="block-detail">Recharge for Friday evening</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">4:30 PM<br>5:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-comp"><div class="block-icon">💾</div><div class="block-body"><div class="block-title">Computer Applications</div><div class="block-detail">Java programs / OOP concepts · theory revision</div></div><span class="block-tag" style="background:#cdeee8;color:var(--col-comp-t)">COMP</span></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 PM<br>7:00 PM</span><span class="time-dur">2 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Chemistry &amp; Geography</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Evening Self Study</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:00 PM<br>7:30 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner &amp; Break</div><div class="block-detail">Relax</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">7:30 PM<br>9:00 PM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-geo"><div class="block-icon">🗺️</div><div class="block-body"><div class="block-title">Geography — Map &amp; Concept Study</div><div class="block-detail">Practice outline maps · rivers / industries / monsoon</div></div><span class="block-tag" style="background:#cceee6;color:var(--col-geo-t)">GEO</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:00 PM<br>9:45 PM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-comp"><div class="block-icon">💾</div><div class="block-body"><div class="block-title">Computer Applications</div><div class="block-detail">Write &amp; trace Java programs · inheritance / arrays</div></div><span class="block-tag" style="background:#cdeee8;color:var(--col-comp-t)">COMP</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:45 PM<br>10:00 PM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Weekly Recap &amp; Weekend Plan</div><div class="block-detail">Review the week · set Saturday &amp; Sunday goals</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 PM<br>5:00 AM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">7 hours</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-chem-b)">1.5h</div><div class="stat-l">Chemistry</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-geo-b)">2.5h</div><div class="stat-l">Geography</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-comp-b)">1.5h</div><div class="stat-l">Computer</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">2h</div><div class="stat-l">Tuition</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ SATURDAY 2nd/4th ══ -->
+  <div class="day-panel" id="day-sat2">
+    <div class="day-meta">
+      <h2>Saturday <span style="font-weight:400;font-size:18px;font-style:italic">· 2nd &amp; 4th</span></h2>
+      <div class="day-chips">
+        <span class="chip sat-type">School Day</span>
+        <span class="chip focus">Focus: Maths + Marathi + Revision</span>
+        <span class="chip">Tuition 3 PM – 8:15 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Early morning</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">School uniform</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-mar"><div class="block-icon">📖</div><div class="block-body"><div class="block-title">Marathi (Internal)</div><div class="block-detail">Poem meanings · essay writing · grammar practice</div></div><span class="block-tag" style="background:#e8e0f8;color:var(--col-mar-t)">MARATHI</span></div>
+      </div>
+
+      <div class="sec-label">🏫 School</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>3:00 PM</span><span class="time-dur">7 hrs</span></div>
+        <div class="block-card c-school"><div class="block-icon">🏫</div><div class="block-body"><div class="block-title">School (Half Day)</div><div class="block-detail">Saturday half-day school</div></div></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition (long session)</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:00 PM<br>8:15 PM</span><span class="time-dur">5.25 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Long Saturday session · covers Maths, Science, English · take 10-min breaks at ~5 PM and ~6:30 PM</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Night</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:15 PM<br>8:45 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner &amp; Relax</div><div class="block-detail">Rest well — long tuition day behind you</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:45 PM<br>9:30 PM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Light Revision</div><div class="block-detail">Revise tuition notes · write key points · no new topics tonight</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:30 PM<br>5:00 AM</span><span class="time-dur">7.5 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">Extra 30 min rest — deserved after 5+ hr tuition day</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-math-b)">45m</div><div class="stat-l">Mathematics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-mar-b)">1.5h</div><div class="stat-l">Marathi</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">5.25h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">7.5h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ SATURDAY 1st/3rd ══ -->
+  <div class="day-panel" id="day-sat13">
+    <div class="day-meta">
+      <h2>Saturday <span style="font-weight:400;font-size:18px;font-style:italic">· 1st &amp; 3rd</span></h2>
+      <div class="day-chips">
+        <span class="chip holiday">School Holiday</span>
+        <span class="chip focus">Focus: Maths + Full Revision</span>
+        <span class="chip">Tuition 3 PM – 8:15 PM</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="sec-label">🌅 Morning (No School — extended study time!)</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:00 AM<br>5:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🌄</div><div class="block-body"><div class="block-title">Wakeup &amp; Freshen Up</div><div class="block-detail">Rise · wash face · hydrate · fresh start to the day</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">5:30 AM<br>6:15 AM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🏃</div><div class="block-body"><div class="block-title">Exercise</div><div class="block-detail">Physical activity · skipping / cycling / yoga</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:15 AM<br>6:30 AM</span><span class="time-dur">15 min</span></div>
+        <div class="block-card c-ready"><div class="block-icon">🚿</div><div class="block-body"><div class="block-title">Bathe &amp; Get Ready</div><div class="block-detail">Casual clothes — no school uniform today</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">6:30 AM<br>8:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-math"><div class="block-icon">✏️</div><div class="block-body"><div class="block-title">Mathematics — Morning Study</div><div class="block-detail">Trigonometry / Geometry / Quadratics — chapter you find hardest</div></div><span class="block-tag" style="background:#dbe8fa;color:var(--col-math-t)">MATHS</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:00 AM<br>8:30 AM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍳</div><div class="block-body"><div class="block-title">Breakfast &amp; Short Break</div><div class="block-detail">Nutritious meal · relax before morning study blocks</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:30 AM<br>10:00 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-phy"><div class="block-icon">⚡</div><div class="block-body"><div class="block-title">Physics — Weak Topic Focus</div><div class="block-detail">Identify weakest chapter · 10 numericals + theory notes</div></div><span class="block-tag" style="background:#e8e2fa;color:var(--col-phy-t)">PHYSICS</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">10:00 AM<br>11:30 AM</span><span class="time-dur">90 min</span></div>
+        <div class="block-card c-chem"><div class="block-icon">⚗️</div><div class="block-body"><div class="block-title">Chemistry — Weak Topic Focus</div><div class="block-detail">Organic chemistry / metallurgy / salts preparation</div></div><span class="block-tag" style="background:#fde0d0;color:var(--col-chem-t)">CHEM</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">11:30 AM<br>12:30 PM</span><span class="time-dur">1 hr</span></div>
+        <div class="block-card c-bio"><div class="block-icon">🔬</div><div class="block-body"><div class="block-title">Biology — Diagram Revision</div><div class="block-detail">Draw all important ICSE diagrams from memory</div></div><span class="block-tag" style="background:#d5f0dc;color:var(--col-bio-t)">BIO</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">12:30 PM<br>1:00 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-mar"><div class="block-icon">📖</div><div class="block-body"><div class="block-title">Marathi (Internal)</div><div class="block-detail">Grammar / essay / poem revision</div></div><span class="block-tag" style="background:#e8e0f8;color:var(--col-mar-t)">MARATHI</span></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">1:00 PM<br>3:00 PM</span><span class="time-dur">2 hrs</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍱</div><div class="block-body"><div class="block-title">Lunch &amp; Rest</div><div class="block-detail">Good break before the long 5+ hr tuition marathon</div></div></div>
+      </div>
+
+      <div class="sec-label">🎧 Online Tuition (long session)</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">3:00 PM<br>8:15 PM</span><span class="time-dur">5.25 hrs</span></div>
+        <div class="block-card c-tuition"><div class="block-icon">💻</div><div class="block-body"><div class="block-title">Online Tuition Classes</div><div class="block-detail">Long Saturday session · comprehensive coverage · take short breaks at ~5 PM &amp; ~6:30 PM</div></div></div>
+      </div>
+
+      <div class="sec-label">🌙 Night</div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:15 PM<br>8:45 PM</span><span class="time-dur">30 min</span></div>
+        <div class="block-card c-break"><div class="block-icon">🍽️</div><div class="block-body"><div class="block-title">Dinner &amp; Relax</div><div class="block-detail">You had a very full day — celebrate the effort</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">8:45 PM<br>9:30 PM</span><span class="time-dur">45 min</span></div>
+        <div class="block-card c-rev"><div class="block-icon">🔁</div><div class="block-body"><div class="block-title">Light Revision · Week Summary</div><div class="block-detail">What went well · what to fix next week · no new topics</div></div></div>
+      </div>
+      <div class="block">
+        <div class="block-time"><span class="time-range">9:30 PM<br>5:30 AM</span><span class="time-dur">8 hrs</span></div>
+        <div class="block-card c-sleep"><div class="block-icon">😴</div><div class="block-body"><div class="block-title">Sleep</div><div class="block-detail">8 hours tonight — maximum rest before Sunday holiday</div></div></div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><div class="stat-n" style="color:var(--col-math-b)">1.5h</div><div class="stat-l">Mathematics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-phy-b)">1.5h</div><div class="stat-l">Physics</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-chem-b)">1.5h</div><div class="stat-l">Chemistry</div></div>
+      <div class="stat"><div class="stat-n" style="color:var(--col-bio-b)">1h</div><div class="stat-l">Biology</div></div>
+      <div class="stat"><div class="stat-n" style="color:#4a7ac8">5.25h</div><div class="stat-l">Tuition</div></div>
+      <div class="stat"><div class="stat-n" style="color:#6070a0">8h</div><div class="stat-l">Sleep</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ SUNDAY ══ -->
+  <div class="day-panel" id="day-sun">
+    <div class="day-meta">
+      <h2>Sunday</h2>
+      <div class="day-chips">
+        <span class="chip holiday">Full Holiday</span>
+        <span class="chip">Rest &amp; Recharge</span>
+      </div>
+    </div>
+    <div class="sunday-card">
+      <div style="font-size:52px;margin-bottom:4px">🌞</div>
+      <h3>Complete Rest Day</h3>
+      <p>Sunday is your recovery day. Your brain consolidates everything you studied during the week while you rest. Don't feel guilty — scheduled rest is part of the plan, not a break from it.</p>
+      <div class="sun-tips">
+        <div class="sun-tip"><span class="sun-tip-icon">🏏</span><span>Spend time outdoors — sport, walk, or just fresh air. Physical activity on Sunday boosts focus for the whole next week.</span></div>
+        <div class="sun-tip"><span class="sun-tip-icon">👨‍👩‍👦</span><span>Family time, leisure, hobbies — recharge socially too. Mental health is part of board exam prep.</span></div>
+        <div class="sun-tip"><span class="sun-tip-icon">📵</span><span>Avoid doom-scrolling. Use screen time for something enjoyable — movie, music, creative activity.</span></div>
+        <div class="sun-tip"><span class="sun-tip-icon">🌙</span><span>Sleep by 10 PM so Monday starts strong. Consistent sleep-wake time is your secret weapon.</span></div>
+        <div class="sun-tip"><span class="sun-tip-icon">📋</span><span>If you feel like it, spend 20 min Sunday evening writing your plan for the coming week. That's it — no studying.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS BOX -->
+  <div class="tips-box">
+    <h3>Board Exam Tips</h3>
+    <div class="tips-grid">
+      <div class="tip"><span class="tip-i">📅</span><span>Rotate Maths topics weekly: Week 1 Algebra, Week 2 Geometry, Week 3 Trigonometry, Week 4 Statistics &amp; Mensuration.</span></div>
+      <div class="tip"><span class="tip-i">✍️</span><span>Write answers — don't just read. ICSE rewards clear, structured written answers. Practice writing from Week 1.</span></div>
+      <div class="tip"><span class="tip-i">🔬</span><span>Biology diagrams must be drawn from memory. Spend 10 min daily on one diagram — that habit alone gains you marks.</span></div>
+      <div class="tip"><span class="tip-i">⚡</span><span>Physics: 1 theory concept + 5 numericals per sitting. Never skip numericals — they're direct marks.</span></div>
+      <div class="tip"><span class="tip-i">🗺️</span><span>Geography maps: practice outline maps of India weekly. Topography, rivers, agriculture zones, industries.</span></div>
+      <div class="tip"><span class="tip-i">💾</span><span>Computer Applications: write Java programs by hand too — ICSE paper requires handwritten code, not just IDE output.</span></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer>ICSE Class X · Board Exams March 2027 · Pune, Maharashtra · Stay consistent ✦</footer>
+
+<script>
+  function showDay(id) {
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('day-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
